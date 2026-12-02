@@ -122,9 +122,9 @@
         <ul>
           <li><strong>Discovering site capabilities.</strong> How agents discover site capabilities, including the information that lets the user agent and the user decide whether to confirm an invocation.</li>
           <li><strong>Giving agents access to site capabilities.</strong> How a user agent gives agents access to site capabilities, and what an agent can observe about an invocation from start to finish, without defining any monitoring by an agent or a user agent beyond the invocation itself.</li>
-          <li><strong>User control.</strong> Confirmation of invocations that the user agent or the user decides need it, and letting the user stop an invocation and take over the page from the agent, without defining operating-system or user agent controls.</li>
+          <li><strong>User control.</strong> How the user agent or the user requires confirmation of an invocation of a site capability. How the user stops an invocation and takes over the page from the agent. How the user agent makes sure the person, not the agent, completes any step that the site marks as needing the person's acknowledgement. The Working Group does not define the interface that an operating system or user agent offers for stopping an agent or taking over.</li>
           <li><strong>Parity with the human interface.</strong> How site capabilities match the actions, results, and permissions that the human-facing interface of a web page offers, including the accessibility of that interface, without defining new accessibility semantics or accessibility APIs.</li>
-          <li><strong>Security and privacy model.</strong> How a user agent exposes site capabilities within one origin and across origins, and the restrictions that protect user privacy and security.</li>
+          <li><strong>Security and privacy model.</strong> How a user agent exposes site capabilities within one origin and across origins, and the restrictions that protect user privacy and security. A site can learn that a capability was invoked or that input happened. The specifications must not reveal, by design, whether an agent or the user caused the invocation or the input, and must hide the cause as far as practical.</li>
           <li><strong>Automation hooks.</strong> Extensions to <a href="https://www.w3.org/TR/webdriver2/">WebDriver</a> and <a href="https://www.w3.org/TR/webdriver-bidi/">WebDriver BiDi</a> that let tests and automation clients use the features above, without defining other automation features.</li>
         </ul>
 
@@ -132,7 +132,9 @@
 
         <p>The Working Group may also publish non-normative documents: the <a href="#threat-model">Agentic Web Threat Model</a>, use cases and requirements, guidelines on the different ways agents work with web pages, test suites and implementation reports, and guidance for web authors.</p>
 
-        <p>The Working Group works only on the areas listed in this Scope and under Tentative Deliverables, and adds any other area only through a charter amendment.</p>
+        <p>The Working Group may also identify and document the architectural dependencies of its specifications, and gaps in related standards. The Working Group may state the requirements that its specifications place on related standards.</p>
+
+        <p>The Working Group works only on the areas listed in this Scope and under Tentative Deliverables, and adds any other area only through a charter amendment. Documenting dependencies, requirements, and gaps does not add an area.</p>
 
         <section id="section-out-of-scope">
           <h3 id="out-of-scope">Out of Scope</h3>
