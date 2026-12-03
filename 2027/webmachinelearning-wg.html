@@ -221,7 +221,11 @@
 
         <p>Updated document status is available on the <a href="https://www.w3.org/groups/wg/webmachinelearning/publications/">group publication status page</a>.</p>
 
-        <p id="draft-state"><i>Draft state</i> indicates the state of the deliverable at the time of the charter approval. <i>Expected completion</i> indicates when the deliverable is projected to become a Recommendation.</p>
+        <p id="draft-state"><i>Draft state</i> indicates the state of the deliverable at the time of the charter approval. <i>Expected completion</i> indicates when the deliverable is projected to become a Recommendation, or otherwise reach a stable state.</p>
+
+        <p id="cr-snapshots">The Working Group will, from time to time, publish new Candidate Recommendation Snapshots of its deliverables that have reached Candidate Recommendation maturity stage. These revisions are expected to occur when new substantive changes have been incorporated while further work is expected.</p>
+
+        <p>For deliverables that have reached Candidate Recommendation maturity stage and satisfy the <a href="#success-criteria">Success Criteria</a> without maintenance expectation during the current charter duration, the Working Group may decide to request advancement to W3C Recommendation.</p>
 
         <section id="normative">
           <h3>
@@ -236,8 +240,8 @@
                                             <dt id="webnn" class="spec"><a href="https://www.w3.org/TR/webnn/" rel="versionof">Web Neural Network API</a></dt>
                         <dd>
                             <p>This document describes a dedicated low-level API for neural network inference hardware acceleration.</p>
-                            <p><b>Draft state:</b> </p>
-                            <p><b>Expected completion:</b> Q1 2027</p>
+                            <p><b>Draft state:</b> Candidate Recommendation</p>
+                            <p><b>Expected completion:</b> Candidate Recommendation Snapshots during the charter period; advancement to Recommendation depends on implementation progress (see <a href="#cr-snapshots">above</a>)</p>
                             <p><b>Latest publication:</b> <a href="https://www.w3.org/TR/2026/CRD-webnn-20260521/">2026-05-21</a></p>
                             <p><b>Exclusion Draft:</b>
                                 <a href="https://www.w3.org/TR/2026/CR-webnn-20260122/">https://www.w3.org/TR/2026/CR-webnn-20260122/</a><br>
@@ -260,20 +264,21 @@
           <p>Depending on the <a href="https://www.w3.org/guide/incubation.html">incubation</a> progress, interest from multiple implementers, and the consensus
             of the Group participants, the Working Group may adopt the following documents
              as Rec-track specifications:</p>
-          <dl>
-            <dt id="web-incubated-foo" class="spec"><a href="#">Web <i class="todo">[spec name]</i></a></dt>
-            <dd>
-              <p>This specification defines <i class="todo">[concrete description]</i>.</p>
-              <p class="draft-status"><b>Draft state:</b>
-                Proposal in <a href=""><i class="todo">[other name]</i> Community Group</a></p>
-            </dd>
-          </dl>
+          <p>None at this time. Potential new deliverables are incubated in the Web Machine Learning Community Group; see <a href="#w3c-coordination">Coordination</a>.</p>
         </section>
 
         <section id="other-deliverables">
           <h3>
             Other Deliverables
           </h3>
+          <p id="ethical-issues">
+            The Working Group develops <a href=
+            "https://www.w3.org/TR/webmachinelearning-ethics/">Ethical
+            Principles for Web Machine Learning</a> Working Group Note
+            documenting ethical issues associated with using Machine Learning
+            on the Web, to help identify what mitigations its normative
+            specifications should take into account.
+          </p>
           <p>
             Other non-normative documents may be created such as:
           </p>
@@ -287,7 +292,7 @@
         <section id="timeline">
           <h3>Timeline</h3>
             <ul>
-        	    <li>Q1 2027: Recommendation for WebNN</li>
+        	    <li>Throughout the charter period: Candidate Recommendation Snapshot updates for WebNN</li>
             </ul>
         </section>
       </section>
@@ -313,6 +318,8 @@ interoperability can be verified by passing open test suites. In order to advanc
 
     <p>Each specification should contain separate sections detailing all known security and
       privacy implications for implementers, Web authors, and users.</p>
+
+    <p>Each specification should contain a section detailing ethical considerations describing how implementers and Web authors should mitigate risks associated with ethical issues, such as <a href="#ethical-issues">the ones the group will be documenting</a>.</p>
 
 	  <p id="a11y-section">
 		Each specification should contain a section on accessibility that describes the benefits and impacts, including ways specification features can be used to address them, and
@@ -361,12 +368,12 @@ interoperability can be verified by passing open test suites. In order to advanc
             <dd>
               The Web Machine Learning Community Group developed the
               Web Neural Network API adopted by this Working Group. It is
-              expected that the Community Group will continue drive technical
-              work around other specifications in its scope. This Working Group
-              will work with the Web Machine Learning Community Group
-              on shaping the <a href="#tentative">Tentative Specifications</a>
-              being worked on in the Community Group for the Recommendation
-              track.
+              expected that the Community Group will continue to drive technical
+              work around other specifications in its scope, including potential
+              new incubations such as a WebNN model format and &ldquo;Compute
+              Location&rdquo;. This Working Group will work with the Web Machine
+              Learning Community Group on shaping such incubations for the
+              Recommendation track.
             </dd>
             <dt>
               <a href="https://www.w3.org/groups/wg/gpu/">GPU for the Web Working Group</a>
