@@ -135,26 +135,26 @@
         <p>The Working Group's normative work covers the following areas:</p>
 
         <dl>
-          <dt>Discovering site capabilities</dt>
-          <dd>How agents discover site capabilities, including the information that lets the user agent and the user decide whether to confirm an invocation.</dd>
-          <dt>Giving agents access to site capabilities</dt>
-          <dd>How a user agent gives agents access to site capabilities, and what an agent can observe about an invocation from start to finish. This area does not cover monitoring beyond the invocation itself.</dd>
+          <dt>Site capabilities</dt>
+          <dd><strong>Discovery.</strong> How agents discover site capabilities, including the information that lets the user agent and the user decide whether to confirm an invocation.</dd>
+          <dd><strong>Access.</strong> How a user agent gives agents access to site capabilities, and what an agent can observe about an invocation from start to finish. This area does not cover monitoring beyond the invocation itself.</dd>
           <dt>User control</dt>
-          <dd>How the user agent or the user requires confirmation of an invocation of a site capability. How the user stops an invocation and takes over the page from the agent. How the user agent makes sure the person, not the agent, completes any step that the site marks as needing the person's acknowledgement. The Working Group does not define the interface that an operating system or user agent offers for stopping an agent or taking over.</dd>
+          <dd><strong>Confirmation.</strong> How the user agent or the user requires confirmation of an invocation of a site capability. How the user agent makes sure the person, not the agent, completes any step that the site marks as needing the person's acknowledgement.</dd>
+          <dd><strong>Taking over.</strong> How the user stops an invocation and takes over the page from the agent. The Working Group does not define the interface that an operating system or user agent offers for stopping an agent or taking over.</dd>
           <dt>Parity with the human interface</dt>
           <dd>How site capabilities match the actions, results, and permissions that the human-facing interface of a web page offers, including the accessibility of that interface, without defining new accessibility semantics or accessibility APIs.</dd>
           <dt>Security and privacy model</dt>
           <dd>How a user agent exposes site capabilities within one origin and across origins, and the restrictions that protect user privacy and security. A site can learn that a capability was invoked or that input happened. The specifications should minimize what a site can learn about whether an agent or the user caused the invocation or the input.</dd>
-          <dt>Automation</dt>
-          <dd>Extensions to <a href="https://www.w3.org/TR/webdriver2/">WebDriver</a> and <a href="https://www.w3.org/TR/webdriver-bidi/">WebDriver BiDi</a> that let WebDriver clients use the features above, without defining other automation features.</dd>
           <dt id="area-agent-identity">Agent identity</dt>
           <dd>How agents indicate to web pages that interactions are performed on behalf of users. This work is expected to disclose as little information as possible, and to carefully consider the privacy and accessibility implications, including for users who rely on agents as assistive technology.</dd>
-          <dt id="area-delegation">Delegation</dt>
-          <dd>Delegation of limited, revocable authority from a user to an agent, through the user agent, without defining an authorization protocol or token format. How a site tells the user agent what authority an action requires. For actions the site marks as requiring authority, how the user agent tells the site that the user authorized the action and had not withdrawn that authority, in the same way whether the user or an agent took the action.</dd>
           <dt id="area-measurement">Measurement</dt>
           <dd>Measurement of agent interactions with web pages. Such measurement must gather as little data as possible and must not expose the content of the user's conversations with the agent. Such measurement must also reveal as little as possible about which agent or model the user runs. Such measurement is expected to leave users in control of whether outcome signals are shared.</dd>
+          <dt id="area-delegation">Delegation</dt>
+          <dd>Delegation of limited, revocable authority from a user to an agent, through the user agent, without defining an authorization protocol or token format. How a site tells the user agent what authority an action requires. For actions the site marks as requiring authority, how the user agent tells the site that the user authorized the action and had not withdrawn that authority, in the same way whether the user or an agent took the action.</dd>
           <dt id="area-interaction-modes">Interaction modes and handoffs</dt>
           <dd>Handing a task between an agent that a user agent runs without the user present and the same user agent when the user is watching, with the user's consent, specifying only the user agent's side of the handoff.</dd>
+          <dt>Automation</dt>
+          <dd>Extensions to <a href="https://www.w3.org/TR/webdriver2/">WebDriver</a> and <a href="https://www.w3.org/TR/webdriver-bidi/">WebDriver BiDi</a> that let WebDriver clients use the features above, without defining other automation features.</dd>
         </dl>
 
         <p>The Working Group may also identify and document the architectural dependencies of its specifications, and gaps in related standards. The Working Group may state the requirements that its specifications place on related standards.</p>
