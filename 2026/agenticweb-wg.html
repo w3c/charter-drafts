@@ -34,7 +34,7 @@
       <!-- replace DRAFT with PROPOSED when the AC review starts -->
       <!-- delete PROPOSED after AC review completed -->
 
-    <p class="mission">The <strong>mission</strong> of the <a href="https://www.w3.org/groups/wg/agenticweb/">Agentic Web Working Group</a> is to develop specifications that facilitate web pages and applications to be leveraged by LLMs and AI agents.</p>
+    <p class="mission">The <strong>mission</strong> of the <a href="https://www.w3.org/groups/wg/agenticweb/">Agentic Web Working Group</a> is to standardize and document how web pages and installed web applications expose functionality to agents, and how a user agent gives agents access to that functionality. With these specifications, an agent can invoke that functionality on a user's behalf. The user stays informed and in control.</p>
 
       <div class="noprint">
         <p class="join"><a href="https://www.w3.org/groups/wg/agenticweb/join/">Join the Agentic Web Working Group.</a></p>
@@ -110,40 +110,83 @@
 
       <div id="background" class="background">
         <h2>Motivation and Background</h2>
-        <p>The Agentic Web is where <abbr title="Artificial Intelligence">AI</abbr> agents interact with the Web on behalf of users, necessitating new tools and standards for managing these interactions effectively.</p>
-        <p>The Agentic Web Working Group addresses the evolving interaction between AI agents and the Web, providing a framework for web authors to manage these interactions effectively.</p>
+        <p>The Agentic Web is where agents interact with the Web on behalf of users. Agents can help users answer questions, compare alternatives, plan a project, or carry out a multi-step task, including across sites. They can also make the Web more accessible by providing alternative means to interact with web content. Users should be able to choose such assistance without compromising their privacy, security, losing control over their interactions, or losing access to the Web's content and services.</p>
+
+        <p>Agents can already interact with web content without dedicated standards, but these interactions are operating through human-focused UI and therefore can be sub-optimal. Standardized agent-centric tools and APIs enable better agent-assisted user experiences.</p>
+        <p>Website operators want to provide access to legitimate agent-assisted users, while being able to exclude bad actors.</p>
+        <p>Website operators need to diagnose issues that affect some agents but not others.</p>
+        <p>When it comes to authorization, users that want agents to act on their behalf, have to give agents access to their full browser credentials. That can create security issues and does not keep users in control over where their credentials are being used by the agent.</p>
+        <p>Agentic experiences should also support transitions between interaction modes—for example, bringing a background interaction to the foreground when a decision requires the user's involvement.</p>
+
+        <p>To make the Agentic Web interoperable, efficient, deployable, private, and safe, we need new standards that address these challenges.</p>
+
+        <p>We need a way for sites to expose their capabilities to software agents in a way that is tailored specifically for agents. That enables developers to create rich and efficient user experiences that are tailored for agent-assisted browsing, and keeps users in the loop.</p>
+
+        <p>We need measurement tools that let website operators understand how agents interact with their sites and optimize those experiences, while respecting user's privacy and minimizing the amount of data such measurement tools can gather.</p>
+
+        <p>We need mechanisms that help website operators avoid blocking legitimate agent-assisted users and diagnose issues that affect some agents but not others.</p>
+
+        <p>Finally, we need to enable developers to test these experiences across browsers.</p>
       </div>
 
       <section id="scope" class="scope">
         <h2>Scope</h2>
-
-        <p>The Agentic Web Working Group explores how AI agents interact with the Web, including through browsers. It develops Web interfaces, data formats, related semantics, and others for exposing and using capabilities, context, and data. Its work includes:</p>
-
+        <p>In this charter:</p>
         <ul>
-          <li>describing the site capabilities and relevant context for agents</li>
-          <li>representing agent and site identity, the party an agent acts for, delegation, and interaction context, including negotiating which identity information agents and sites reveal to each other</li>
-          <li>supporting transparency about agent and the Web interactions, including status and lifecycle</li>
-          <li>handing off between different agentic interaction modes</li>
-          <li>expressing permissions, policies, and constraints on agent actions</li>
-          <li>attribution of agent-originated interaction to the page it acts on</li>
-          <li>measuring the performance, reliability, and outcomes of agent interactions with web pages and applications</li>
-          <li>automation and testing support for the above, such as WebDriver extensions</li>
-          <li>a privacy and security threat model for agent interactions with the Web</li>
-          <li>guidance for web authors on managing agent interactions</li>
+          <li>A <em>user agent</em> is a web browser, or other software that implements or embeds a browser engine and its security model.</li>
+          <li>An <em>agent</em> is software that acts on a user's behalf through a user agent: an agent built into the user agent, an agent in a user agent extension, an agent running as web content in a page or a cross-origin frame, or an automation client that drives the user agent through WebDriver or WebDriver BiDi.</li>
+          <li>A <em>site capability</em> is functionality of a web page or an installed web application that an agent can use.</li>
+          <li>An <em>invocation</em> is one use of a site capability by an agent, from the call to the result that comes back.</li>
         </ul>
+
+        <p>The Working Group's normative work covers the following areas:</p>
+
+        <dl>
+          <dt>Site capabilities</dt>
+          <dd><strong>Discovery.</strong> How agents discover site capabilities, including the information that lets the user agent and the user decide whether to confirm an invocation.</dd>
+          <dd><strong>Access.</strong> How a user agent gives agents access to site capabilities, and what an agent can observe about an invocation from start to finish. This area does not cover monitoring beyond the invocation itself.</dd>
+          <dt>User control</dt>
+          <dd><strong>Confirmation.</strong> How the user agent or the user requires confirmation of an invocation of a site capability. How the user agent makes sure the person, not the agent, completes any step that the site marks as needing the person's acknowledgement.</dd>
+          <dd><strong>Taking over.</strong> How the user stops an invocation and takes over the page from the agent. The Working Group does not define the interface that an operating system or user agent offers for stopping an agent or taking over.</dd>
+          <dt>Parity with the human interface</dt>
+          <dd>How site capabilities match the actions, results, and permissions that the human-facing interface of a web page offers, including the accessibility of that interface, without defining new accessibility semantics or accessibility APIs.</dd>
+          <dt>Security and privacy model</dt>
+          <dd>How a user agent exposes site capabilities within one origin and across origins, and the restrictions that protect user privacy and security. A site can learn that a capability was invoked or that input happened. The specifications should minimize what a site can learn about whether an agent or the user caused the invocation or the input.</dd>
+          <dt id="area-agent-identity">Agent identity</dt>
+          <dd>How agents indicate to web pages that interactions are performed on behalf of users. This work is expected to disclose as little information as possible, and to carefully consider the privacy and accessibility implications, including for users who rely on agents as assistive technology.</dd>
+          <dt id="area-measurement">Measurement</dt>
+          <dd>Measurement of agent interactions with web pages. Such measurement must gather as little data as possible and must not expose the content of the user's conversations with the agent. Such measurement must also reveal as little as possible about which agent or model the user runs. Such measurement is expected to leave users in control of whether outcome signals are shared.</dd>
+          <dt id="area-delegation">Delegation</dt>
+          <dd>Delegation of limited, revocable authority from a user to an agent, through the user agent, without defining an authorization protocol or token format. How a site tells the user agent what authority an action requires. For actions the site marks as requiring authority, how the user agent tells the site that the user authorized the action and had not withdrawn that authority, in the same way whether the user or an agent took the action.</dd>
+          <dt id="area-interaction-modes">Interaction modes and handoffs</dt>
+          <dd>Handing a task between an agent that a user agent runs without the user present and the same user agent when the user is watching, with the user's consent, specifying only the user agent's side of the handoff. Stopping an invocation and taking over the page is part of User control.</dd>
+          <dt>Automation</dt>
+          <dd>Extensions to <a href="https://www.w3.org/TR/webdriver2/">WebDriver</a> and <a href="https://www.w3.org/TR/webdriver-bidi/">WebDriver BiDi</a> that let WebDriver clients use the features above, without defining other automation features.</dd>
+        </dl>
+
+        <p>The Working Group may also identify and document the architectural dependencies of its specifications, and gaps in related standards. The Working Group may state the requirements that its specifications place on related standards.</p>
+
+        <p>The Working Group adds any other area of normative work only through a charter amendment. Documenting dependencies, requirements, and gaps does not add an area.</p>
 
         <section id="section-out-of-scope">
           <h3 id="out-of-scope">Out of Scope</h3>
-            <p>The following features are out of scope, and will not be addressed by this Working Group.</p>
+            <p>The following are out of scope.</p>
 
             <ul class="out-of-scope">
-              <li>Model APIs, inference and execution</li>
-              <li>Cryptographic authentication primitives</li>
-              <li>Crawler controls</li>
-              <li>Agent-specific protocols for server communication</li>
-              <li>Content provenance and disclosures</li>
-              <li>Bot detection</li>
+              <li>Machine learning models, including how to call, configure, or run them.</li>
+              <li>The inner workings of agents, such as how an agent plans, chooses a site capability, or writes the text that an agent sends to a model.</li>
+              <li>Development of cryptographic primitives and underlying authentication or authorization protocols, including cryptographic mechanisms for binding sessions, credentials, or tokens to agents. This does not exclude Web platform interfaces, semantics, or user agent behavior necessary to integrate with such mechanisms in support of in-scope deliverables.</li>
+              <li>Agent-specific protocols for server communication, such as the Model Context Protocol and its transports.</li>
+              <li>Software that acts on the Web without a user agent, such as a program that sends HTTP requests to a site directly.</li>
+              <li>Native applications and their operating-system integrations. A browser or web view inside a native application is not part of this exclusion; the APIs through which a native application configures or controls a web view remain out of scope.</li>
+              <li>Site-wide files or headers that tell crawlers and agents which pages they may fetch, such as robots.txt.</li>
+              <li>Detecting or classifying automated or agent-originated traffic when the agent does not disclose itself.</li>
+              <li>Content provenance and disclosures, including labeling content as generated or modified by an agent or model.</li>
+              <li>Normatively specifying the details of the user experience, such as prompts.</li>
+              <li>How a user agent starts an installed web application, or runs the application in the background. The handoff listed under Tentative Deliverables is not part of this exclusion.</li>
             </ul>
+
+            <p>Where a Scope area or a deliverable conflicts with this Out of Scope list, this Out of Scope list prevails.</p>
         </section>
 
       </section>
@@ -176,7 +219,6 @@
               <p class="milestone"><b>Expected completion:</b> <i class="todo">[Q1–4 yyyy]</i></p>
             </dd>
           </dl>
-
 
         </section>
 
@@ -327,8 +369,6 @@ interoperability can be verified by passing open test suites. In order to advanc
             <dd>Coordination on agent identity and delegation mechanisms that may build on Federated Credential Management (FedCM) and the Digital Credentials API.</dd>
             <dt><a href="https://www.w3.org/groups/wg/privacy/">Privacy Working Group</a></dt>
             <dd>Coordination on the privacy aspects of the <a href="#threat-model">Agentic Web Threat Model</a>.</dd>
-            <dt><a href="https://www.w3.org/groups/other/tag/">Technical Architecture Group (TAG)</a></dt>
-            <dd>The Working Group will help the TAG in areas related to the agentic web that require expertise in this space, for example in reviews of other groups' specifications that affect how agents interact with the Web, or in relevant findings and principles documents.</dd>
             <dt><a href="https://www.w3.org/groups/wg/webappsec/">Web Application Security Working Group</a></dt>
             <dd>Coordination on agent identity, on permissions constraining agent actions, and on the security model for exposing site capabilities to agents, including cross-origin exposure, Permissions Policy, and isolation.</dd>
             <dt><a href="https://www.w3.org/groups/wg/webapps/">Web Applications Working Group</a></dt>
@@ -341,6 +381,10 @@ interoperability can be verified by passing open test suites. In order to advanc
             <dd>Coordination on the measurement of agent interactions, which is expected to build on the Performance Timeline, Event Timing, and Reporting API specifications.</dd>
             <dt><a href="https://www.w3.org/groups/cg/wicg/">Web Platform Incubator Community Group</a></dt>
             <dd>A possible venue for incubating proposals for this group's tentative deliverables.</dd>
+            <dt><a href="https://www.w3.org/community/agent-identity/">Agent Identity Community Group</a></dt>
+            <dd>Coordination on agent identity and recorded dlegation of authority.</dd>
+            <dt><a href="https://www.w3.org/groups/cg/webagents/">Autonomous Agents on the Web Community Group</a></dt>
+            <dd>This community group brings together experts actively contributing to advances in autonomous agents and multi-agent systems, the Web Architecture and the Web of Things, Semantic Web and Linked Data.</dd>
           </dl>
 
         </section>
