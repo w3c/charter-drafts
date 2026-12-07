@@ -132,20 +132,34 @@
       <section id="scope" class="scope">
         <h2>Scope</h2>
 
-        <p>The Agentic Web Working Group explores how AI agents interact with the Web, including through browsers. It develops Web interfaces, data formats, related semantics, and others for exposing and using capabilities, context, and data. Its work includes:</p>
+        <p>The Working Group's normative work covers the following areas:</p>
 
-        <ul>
-          <li>describing the site capabilities and relevant context for agents</li>
-          <li>representing agent and site identity, the party an agent acts for, delegation, and interaction context, including negotiating which identity information agents and sites reveal to each other</li>
-          <li>supporting transparency about agent and the Web interactions, including status and lifecycle</li>
-          <li>handing off between different agentic interaction modes</li>
-          <li>expressing permissions, policies, and constraints on agent actions</li>
-          <li>attribution of agent-originated interaction to the page it acts on</li>
-          <li>measuring the performance, reliability, and outcomes of agent interactions with web pages and applications</li>
-          <li>automation and testing support for the above, such as WebDriver extensions</li>
-          <li>a privacy and security threat model for agent interactions with the Web</li>
-          <li>guidance for web authors on managing agent interactions</li>
-        </ul>
+        <dl>
+          <dt>Site capabilities</dt>
+          <dd><strong>Discovery.</strong> How agents discover site capabilities, including the information that lets the user agent and the user decide whether to confirm an invocation.</dd>
+          <dd><strong>Access.</strong> How a user agent gives agents access to site capabilities, and what an agent can observe about an invocation from start to finish. This area does not cover monitoring beyond the invocation itself.</dd>
+          <dt>User control</dt>
+          <dd><strong>Confirmation.</strong> How the user agent or the user requires confirmation of an invocation of a site capability. How the user agent makes sure the person, not the agent, completes any step that the site marks as needing the person's acknowledgement.</dd>
+          <dd><strong>Taking over.</strong> How the user stops an invocation and takes over the page from the agent. The Working Group does not define the interface that an operating system or user agent offers for stopping an agent or taking over.</dd>
+          <dt>Parity with the human interface</dt>
+          <dd>How site capabilities match the actions, results, and permissions that the human-facing interface of a web page offers, including the accessibility of that interface, without defining new accessibility semantics or accessibility APIs.</dd>
+          <dt>Security and privacy model</dt>
+          <dd>How a user agent exposes site capabilities within one origin and across origins, and the restrictions that protect user privacy and security. A site can learn that a capability was invoked or that input happened. The specifications should minimize what a site can learn about whether an agent or the user caused the invocation or the input.</dd>
+          <dt id="area-agent-identity">Agent identity</dt>
+          <dd>How agents indicate to web pages that interactions are performed on behalf of users. This work is expected to disclose as little information as possible, and to carefully consider the privacy and accessibility implications, including for users who rely on agents as assistive technology.</dd>
+          <dt id="area-measurement">Measurement</dt>
+          <dd>Measurement of agent interactions with web pages. Such measurement must gather as little data as possible and must not expose the content of the user's conversations with the agent. Such measurement must also reveal as little as possible about which agent or model the user runs. Such measurement is expected to leave users in control of whether outcome signals are shared.</dd>
+          <dt id="area-delegation">Delegation</dt>
+          <dd>Delegation of limited, revocable authority from a user to an agent, through the user agent, without defining an authorization protocol or token format. How a site tells the user agent what authority an action requires. For actions the site marks as requiring authority, how the user agent tells the site that the user authorized the action and had not withdrawn that authority, in the same way whether the user or an agent took the action.</dd>
+          <dt id="area-interaction-modes">Interaction modes and handoffs</dt>
+          <dd>Handing a task between an agent that a user agent runs without the user present and the same user agent when the user is watching, with the user's consent, specifying only the user agent's side of the handoff. Stopping an invocation and taking over the page is part of User control.</dd>
+          <dt>Automation</dt>
+          <dd>Extensions to <a href="https://www.w3.org/TR/webdriver2/">WebDriver</a> and <a href="https://www.w3.org/TR/webdriver-bidi/">WebDriver BiDi</a> that let WebDriver clients use the features above, without defining other automation features.</dd>
+        </dl>
+
+        <p>The Working Group may also identify and document the architectural dependencies of its specifications, and gaps in related standards. The Working Group may state the requirements that its specifications place on related standards.</p>
+
+        <p>The Working Group adds any other area of normative work only through a charter amendment. Documenting dependencies, requirements, and gaps does not add an area.</p>
 
         <section id="section-out-of-scope">
           <h3 id="out-of-scope">Out of Scope</h3>
@@ -156,14 +170,16 @@
               <li>The inner workings of agents, such as how an agent plans, chooses a site capability, or writes the text that an agent sends to a model.</li>
               <li>Development of cryptographic primitives and underlying authentication or authorization protocols, including cryptographic mechanisms for binding sessions, credentials, or tokens to agents. This does not exclude Web platform interfaces, semantics, or user agent behavior necessary to integrate with such mechanisms in support of in-scope deliverables.</li>
               <li>Agent-specific protocols for server communication, such as the Model Context Protocol and its transports.</li>
-              <li>Agents that act on the Web without a user agent, such as an agent that sends HTTP requests to a site directly.</li>
+              <li>Software that acts on the Web without a user agent, such as a program that sends HTTP requests to a site directly.</li>
               <li>Native applications and their operating-system integrations. A browser or web view inside a native application is not part of this exclusion; the APIs through which a native application configures or controls a web view remain out of scope.</li>
               <li>Site-wide files or headers that tell crawlers and agents which pages they may fetch, such as robots.txt.</li>
-              <li>Detecting or classifying automated or agent-originated traffic, whether or not the agent discloses itself.</li>
+              <li>Detecting or classifying automated or agent-originated traffic when the agent does not disclose itself.</li>
               <li>Content provenance and disclosures, including labeling content as generated or modified by an agent or model.</li>
+              <li>Normatively specifying the details of the user experience, such as prompts.</li>
+              <li>How a user agent starts an installed web application, or runs the application in the background. The handoff listed under Tentative Deliverables is not part of this exclusion.</li>
             </ul>
 
-            <p>Where a Tentative Deliverable and this Out of Scope list conflict, this Out of Scope list prevails.</p>
+            <p>Where a Scope area or a deliverable conflicts with this Out of Scope list, this Out of Scope list prevails.</p>
         </section>
 
       </section>
